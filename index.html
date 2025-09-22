@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Only You</title>
+    <link rel="stylesheet" href="css/main.css" />
+    <link rel="icon" href="img/logo.png" type="image/x-icon" />
+    <style>
+      .mytext {
+        color: #ffff;
+        font-size: 2rem;
+        text-align: center;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.3);
+        max-width: 80%;
+        position: absolute;
+        top: 25%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        opacity: 0;
+        animation: fadeIn 10s ease-in forwards;
+      }
+
+      .mytext2 {
+        color: #ffff;
+        font-size: 5rem;
+        text-align: center;
+        border-radius: 10px;
+        box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.3);
+        max-width: 80%;
+        position: absolute;
+        top: 10%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        opacity: 0;
+        animation: fadeIn 3s ease-in forwards;
+      }
+      .button {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 10;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .spanx {
+        display: inline-block;
+        padding: 12px 25px;
+        background: linear-gradient(135deg, #ff4b2b, #ff416c);
+        color: #fff;
+        font-size: 1.5rem;
+        font-weight: bold;
+        border-radius: 15px;
+        text-align: center;
+        box-shadow: 0 4px 15px rgba(255, 65, 108, 0.5);
+        font-family: "Comic Sans MS", "Segoe Script", cursive;
+        animation: heartbeat 1.5s infinite;
+        margin: 20px auto; /* centrado horizontal y separación */
+      }
+
+      @keyframes heartbeat {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        25% {
+          transform: scale(1.1);
+        }
+        50% {
+          transform: scale(0.95);
+        }
+        75% {
+          transform: scale(1.05);
+        }
+      }
+
+      .botones {
+        padding: 12px 25px;
+        background: linear-gradient(135deg, #f9a825, #ff6f00);
+        border: none;
+        border-radius: 25px;
+        cursor: pointer;
+        font-size: 1.2rem;
+        color: white;
+        font-weight: bold;
+        text-transform: uppercase;
+        box-shadow: 0 4px 15px rgba(249, 168, 37, 0.6);
+        transition: transform 0.2s, box-shadow 0.3s;
+      }
+
+      .botones:hover {
+        transform: scale(1.1);
+        box-shadow: 0 6px 20px rgba(249, 168, 37, 0.8);
+      }
+
+      .night {
+        display: none;
+      }
+      .animation {
+        display: none;
+      }
+
+      @keyframes fadeIn {
+        0% {
+          opacity: 0;
+        }
+        100% {
+          opacity: 1;
+        }
+      }
+      @media (max-width: 768px) {
+        #mytext {
+          font-size: 1.5rem;
+          padding: 15px;
+        }
+      }
+
+      @media (max-width: 480px) {
+        #mytext {
+          font-size: 1.2rem;
+        }
+      }
+
+      .spanx {
+        color: white;
+        font-size: 1.5rem;
+        margin-bottom: 20px;
+      }
+      /* body {
+        background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+        height: 100vh;
+        margin: 0;
+        font-family: "Arial", sans-serif;
+        overflow: hidden;
+      } */
+
+      /* el body debe ocupar toda la pantalla */
+      body.container {
+        margin: 0;
+        height: 100vh;
+        width: 100%;
+        position: relative;
+        font-family: "Arial", sans-serif;
+        overflow: hidden;
+      }
+
+      /* collage de fotos */
+
+      .collage-container {
+        display: flex;
+        flex-direction: column; /* imágenes apiladas */
+        width: 100%;
+      }
+
+      .collage-img {
+        width: 100%;
+        height: 50vh;
+        object-fit: cover;
+      }
+
+      .button {
+        text-align: center; /* centrado del span y botón */
+        margin: 20px 0;
+      }
+
+      .spanx {
+        display: inline-block;
+        padding: 12px 25px;
+        background: linear-gradient(135deg, #ff4b2b, #ff416c);
+        color: #fff;
+        font-size: 1.5rem;
+        font-weight: bold;
+        border-radius: 15px;
+        text-align: center;
+        box-shadow: 0 4px 15px rgba(255, 65, 108, 0.5);
+        font-family: "Comic Sans MS", "Segoe Script", cursive;
+        animation: heartbeat 1.5s infinite;
+        margin-bottom: 15px;
+      }
+
+      .botones {
+        padding: 10px 20px;
+        font-size: 1rem;
+        border-radius: 10px;
+        border: none;
+        background-color: #ff416c;
+        color: #fff;
+        cursor: pointer;
+      }
+
+      /* Opcional: si quieres que en pantallas grandes las imágenes estén lado a lado */
+      @media (min-width: 1024px) {
+        .collage-container {
+          flex-direction: row; /* lado a lado en pantallas grandes */
+        }
+
+        .collage-img {
+          width: 50%;
+          height: 100vh; /* para ocupar toda la altura de la ventana */
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <body class="container">
+      <div class="collage-container">
+        <img src="images/imagen1.jpg" alt="Imagen 1" class="collage-img" />
+        <img src="images/piedraA.jpg" alt="Imagen 2" class="collage-img" />
+      </div>
+
+      <!-- Pie de sección con span y botón -->
+      <div class="button">
+        <span class="spanx">
+          Mi gorda preciosa es algo para ti mi corazon ❤️
+        </span>
+        <button class="botones" onclick="startAnimation()">¡Presioname!</button>
+      </div>
+
+      <div class="night">
+        <audio id="myAudio" src="sounds/only.mp3"></audio>
+        <h1 class="mytext2">Como Decirte Esto...</h1>
+        <span class="mytext">
+          No pude estar presente hoy, mi amor, pero a la distancia te envío esto
+          con todo el cariño que te tengo. Me importas muchísimo Te amo mi gorda
+          odiosa ojona.
+        </span>
+      </div>
+      <div class="animation">
+        <div class="flowers">
+          <div class="flower flower--1">
+            <div class="flower__leafs flower__leafs--1">
+              <div class="flower__leaf flower__leaf--1"></div>
+              <div class="flower__leaf flower__leaf--2"></div>
+              <div class="flower__leaf flower__leaf--3"></div>
+              <div class="flower__leaf flower__leaf--4"></div>
+              <div class="flower__white-circle"></div>
+
+              <div class="flower__light flower__light--1"></div>
+              <div class="flower__light flower__light--2"></div>
+              <div class="flower__light flower__light--3"></div>
+              <div class="flower__light flower__light--4"></div>
+              <div class="flower__light flower__light--5"></div>
+              <div class="flower__light flower__light--6"></div>
+              <div class="flower__light flower__light--7"></div>
+              <div class="flower__light flower__light--8"></div>
+            </div>
+            <div class="flower__line">
+              <div class="flower__line__leaf flower__line__leaf--1"></div>
+              <div class="flower__line__leaf flower__line__leaf--2"></div>
+              <div class="flower__line__leaf flower__line__leaf--3"></div>
+              <div class="flower__line__leaf flower__line__leaf--4"></div>
+              <div class="flower__line__leaf flower__line__leaf--5"></div>
+              <div class="flower__line__leaf flower__line__leaf--6"></div>
+            </div>
+          </div>
+
+          <div class="flower flower--2">
+            <div class="flower__leafs flower__leafs--2">
+              <div class="flower__leaf flower__leaf--1"></div>
+              <div class="flower__leaf flower__leaf--2"></div>
+              <div class="flower__leaf flower__leaf--3"></div>
+              <div class="flower__leaf flower__leaf--4"></div>
+              <div class="flower__white-circle"></div>
+
+              <div class="flower__light flower__light--1"></div>
+              <div class="flower__light flower__light--2"></div>
+              <div class="flower__light flower__light--3"></div>
+              <div class="flower__light flower__light--4"></div>
+              <div class="flower__light flower__light--5"></div>
+              <div class="flower__light flower__light--6"></div>
+              <div class="flower__light flower__light--7"></div>
+              <div class="flower__light flower__light--8"></div>
+            </div>
+            <div class="flower__line">
+              <div class="flower__line__leaf flower__line__leaf--1"></div>
+              <div class="flower__line__leaf flower__line__leaf--2"></div>
+              <div class="flower__line__leaf flower__line__leaf--3"></div>
+              <div class="flower__line__leaf flower__line__leaf--4"></div>
+            </div>
+          </div>
+
+          <div class="flower flower--3">
+            <div class="flower__leafs flower__leafs--3">
+              <div class="flower__leaf flower__leaf--1"></div>
+              <div class="flower__leaf flower__leaf--2"></div>
+              <div class="flower__leaf flower__leaf--3"></div>
+              <div class="flower__leaf flower__leaf--4"></div>
+              <div class="flower__white-circle"></div>
+
+              <div class="flower__light flower__light--1"></div>
+              <div class="flower__light flower__light--2"></div>
+              <div class="flower__light flower__light--3"></div>
+              <div class="flower__light flower__light--4"></div>
+              <div class="flower__light flower__light--5"></div>
+              <div class="flower__light flower__light--6"></div>
+              <div class="flower__light flower__light--7"></div>
+              <div class="flower__light flower__light--8"></div>
+            </div>
+            <div class="flower__line">
+              <div class="flower__line__leaf flower__line__leaf--1"></div>
+              <div class="flower__line__leaf flower__line__leaf--2"></div>
+              <div class="flower__line__leaf flower__line__leaf--3"></div>
+              <div class="flower__line__leaf flower__line__leaf--4"></div>
+            </div>
+          </div>
+          <div class="flower flower--4">
+            <div class="flower__leafs flower__leafs--3">
+              <div class="flower__leaf flower__leaf--1"></div>
+              <div class="flower__leaf flower__leaf--2"></div>
+              <div class="flower__leaf flower__leaf--3"></div>
+              <div class="flower__leaf flower__leaf--4"></div>
+              <div class="flower__white-circle"></div>
+
+              <div class="flower__light flower__light--1"></div>
+              <div class="flower__light flower__light--2"></div>
+              <div class="flower__light flower__light--3"></div>
+              <div class="flower__light flower__light--4"></div>
+              <div class="flower__light flower__light--5"></div>
+              <div class="flower__light flower__light--6"></div>
+              <div class="flower__light flower__light--7"></div>
+              <div class="flower__light flower__light--8"></div>
+            </div>
+            <div class="flower__line">
+              <div class="flower__line__leaf flower__line__leaf--1"></div>
+              <div class="flower__line__leaf flower__line__leaf--2"></div>
+              <div class="flower__line__leaf flower__line__leaf--3"></div>
+              <div class="flower__line__leaf flower__line__leaf--4"></div>
+            </div>
+          </div>
+
+          <div class="grow-ans" style="--d: 1.2s">
+            <div class="flower__g-long">
+              <div class="flower__g-long__top"></div>
+              <div class="flower__g-long__bottom"></div>
+            </div>
+          </div>
+
+          <div class="growing-grass">
+            <div class="flower__grass flower__grass--1">
+              <div class="flower__grass--top"></div>
+              <div class="flower__grass--bottom"></div>
+              <div class="flower__grass__leaf flower__grass__leaf--1"></div>
+              <div class="flower__grass__leaf flower__grass__leaf--2"></div>
+              <div class="flower__grass__leaf flower__grass__leaf--3"></div>
+              <div class="flower__grass__leaf flower__grass__leaf--4"></div>
+              <div class="flower__grass__leaf flower__grass__leaf--5"></div>
+              <div class="flower__grass__leaf flower__grass__leaf--6"></div>
+              <div class="flower__grass__leaf flower__grass__leaf--7"></div>
+              <div class="flower__grass__leaf flower__grass__leaf--8"></div>
+              <div class="flower__grass__overlay"></div>
+            </div>
+          </div>
+
+          <div class="growing-grass">
+            <div class="flower__grass flower__grass--2">
+              <div class="flower__grass--top"></div>
+              <div class="flower__grass--bottom"></div>
+              <div class="flower__grass__leaf flower__grass__leaf--1"></div>
+              <div class="flower__grass__leaf flower__grass__leaf--2"></div>
+              <div class="flower__grass__leaf flower__grass__leaf--3"></div>
+              <div class="flower__grass__leaf flower__grass__leaf--4"></div>
+              <div class="flower__grass__leaf flower__grass__leaf--5"></div>
+              <div class="flower__grass__leaf flower__grass__leaf--6"></div>
+              <div class="flower__grass__leaf flower__grass__leaf--7"></div>
+              <div class="flower__grass__leaf flower__grass__leaf--8"></div>
+              <div class="flower__grass__overlay"></div>
+            </div>
+          </div>
+
+          <div class="grow-ans" style="--d: 2.4s">
+            <div class="flower__g-right flower__g-right--1">
+              <div class="leaf"></div>
+            </div>
+          </div>
+
+          <div class="grow-ans" style="--d: 2.8s">
+            <div class="flower__g-right flower__g-right--2">
+              <div class="leaf"></div>
+            </div>
+          </div>
+
+          <div class="grow-ans" style="--d: 2.8s">
+            <div class="flower__g-front">
+              <div
+                class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--1"
+              >
+                <div class="flower__g-front__leaf"></div>
+              </div>
+              <div
+                class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--2"
+              >
+                <div class="flower__g-front__leaf"></div>
+              </div>
+              <div
+                class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--3"
+              >
+                <div class="flower__g-front__leaf"></div>
+              </div>
+              <div
+                class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--4"
+              >
+                <div class="flower__g-front__leaf"></div>
+              </div>
+              <div
+                class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--5"
+              >
+                <div class="flower__g-front__leaf"></div>
+              </div>
+              <div
+                class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--6"
+              >
+                <div class="flower__g-front__leaf"></div>
+              </div>
+              <div
+                class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--7"
+              >
+                <div class="flower__g-front__leaf"></div>
+              </div>
+              <div
+                class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--8"
+              >
+                <div class="flower__g-front__leaf"></div>
+              </div>
+              <div class="flower__g-front__line"></div>
+            </div>
+          </div>
+
+          <div class="grow-ans" style="--d: 3.2s">
+            <div class="flower__g-fr">
+              <div class="leaf"></div>
+              <div class="flower__g-fr__leaf flower__g-fr__leaf--1"></div>
+              <div class="flower__g-fr__leaf flower__g-fr__leaf--2"></div>
+              <div class="flower__g-fr__leaf flower__g-fr__leaf--3"></div>
+              <div class="flower__g-fr__leaf flower__g-fr__leaf--4"></div>
+              <div class="flower__g-fr__leaf flower__g-fr__leaf--5"></div>
+              <div class="flower__g-fr__leaf flower__g-fr__leaf--6"></div>
+              <div class="flower__g-fr__leaf flower__g-fr__leaf--7"></div>
+              <div class="flower__g-fr__leaf flower__g-fr__leaf--8"></div>
+            </div>
+          </div>
+
+          <div class="long-g long-g--0">
+            <div class="grow-ans" style="--d: 3s">
+              <div class="leaf leaf--0"></div>
+            </div>
+            <div class="grow-ans" style="--d: 2.2s">
+              <div class="leaf leaf--1"></div>
+            </div>
+            <div class="grow-ans" style="--d: 3.4s">
+              <div class="leaf leaf--2"></div>
+            </div>
+            <div class="grow-ans" style="--d: 3.6s">
+              <div class="leaf leaf--3"></div>
+            </div>
+          </div>
+
+          <div class="long-g long-g--1">
+            <div class="grow-ans" style="--d: 3.6s">
+              <div class="leaf leaf--0"></div>
+            </div>
+            <div class="grow-ans" style="--d: 3.8s">
+              <div class="leaf leaf--1"></div>
+            </div>
+            <div class="grow-ans" style="--d: 4s">
+              <div class="leaf leaf--2"></div>
+            </div>
+            <div class="grow-ans" style="--d: 4.2s">
+              <div class="leaf leaf--3"></div>
+            </div>
+          </div>
+
+          <div class="long-g long-g--2">
+            <div class="grow-ans" style="--d: 4s">
+              <div class="leaf leaf--0"></div>
+            </div>
+            <div class="grow-ans" style="--d: 4.2s">
+              <div class="leaf leaf--1"></div>
+            </div>
+            <div class="grow-ans" style="--d: 4.4s">
+              <div class="leaf leaf--2"></div>
+            </div>
+            <div class="grow-ans" style="--d: 4.6s">
+              <div class="leaf leaf--3"></div>
+            </div>
+          </div>
+
+          <div class="long-g long-g--3">
+            <div class="grow-ans" style="--d: 4s">
+              <div class="leaf leaf--0"></div>
+            </div>
+            <div class="grow-ans" style="--d: 4.2s">
+              <div class="leaf leaf--1"></div>
+            </div>
+            <div class="grow-ans" style="--d: 3s">
+              <div class="leaf leaf--2"></div>
+            </div>
+            <div class="grow-ans" style="--d: 3.6s">
+              <div class="leaf leaf--3"></div>
+            </div>
+          </div>
+
+          <div class="long-g long-g--4">
+            <div class="grow-ans" style="--d: 4s">
+              <div class="leaf leaf--0"></div>
+            </div>
+            <div class="grow-ans" style="--d: 4.2s">
+              <div class="leaf leaf--1"></div>
+            </div>
+            <div class="grow-ans" style="--d: 3s">
+              <div class="leaf leaf--2"></div>
+            </div>
+            <div class="grow-ans" style="--d: 3.6s">
+              <div class="leaf leaf--3"></div>
+            </div>
+          </div>
+
+          <div class="long-g long-g--5">
+            <div class="grow-ans" style="--d: 4s">
+              <div class="leaf leaf--0"></div>
+            </div>
+            <div class="grow-ans" style="--d: 4.2s">
+              <div class="leaf leaf--1"></div>
+            </div>
+            <div class="grow-ans" style="--d: 3s">
+              <div class="leaf leaf--2"></div>
+            </div>
+            <div class="grow-ans" style="--d: 3.6s">
+              <div class="leaf leaf--3"></div>
+            </div>
+          </div>
+
+          <div class="long-g long-g--6">
+            <div class="grow-ans" style="--d: 4.2s">
+              <div class="leaf leaf--0"></div>
+            </div>
+            <div class="grow-ans" style="--d: 4.4s">
+              <div class="leaf leaf--1"></div>
+            </div>
+            <div class="grow-ans" style="--d: 4.6s">
+              <div class="leaf leaf--2"></div>
+            </div>
+            <div class="grow-ans" style="--d: 4.8s">
+              <div class="leaf leaf--3"></div>
+            </div>
+          </div>
+
+          <div class="long-g long-g--7">
+            <div class="grow-ans" style="--d: 3s">
+              <div class="leaf leaf--0"></div>
+            </div>
+            <div class="grow-ans" style="--d: 3.2s">
+              <div class="leaf leaf--1"></div>
+            </div>
+            <div class="grow-ans" style="--d: 3.5s">
+              <div class="leaf leaf--2"></div>
+            </div>
+            <div class="grow-ans" style="--d: 3.6s">
+              <div class="leaf leaf--3"></div>
+            </div>
+          </div>
+        </div>
+        <script src="main.js"></script>
+        <div class="bubbles">
+          <div class="bubble">
+            <svg class="heart" viewBox="0 0 32 32">
+              <title>heart22</title>
+              <path
+                d="M23.6 2c-3.363 0-6.258 2.736-7.599 5.594-1.342-2.858-4.237-5.594-7.601-5.594-4.637 0-8.4 3.764-8.4 8.401 0 9.433 9.516 11.906 16.001 21.232 6.13-9.268 15.999-12.1 15.999-21.232 0-4.637-3.763-8.401-8.4-8.401z"
+              ></path>
+            </svg>
+          </div>
+          <div class="bubble">
+            <svg class="heart" viewBox="0 0 32 32">
+              <title>heart22</title>
+              <path
+                d="M23.6 2c-3.363 0-6.258 2.736-7.599 5.594-1.342-2.858-4.237-5.594-7.601-5.594-4.637 0-8.4 3.764-8.4 8.401 0 9.433 9.516 11.906 16.001 21.232 6.13-9.268 15.999-12.1 15.999-21.232 0-4.637-3.763-8.401-8.4-8.401z"
+              ></path>
+            </svg>
+          </div>
+          <div class="bubble">
+            <svg class="heart" viewBox="0 0 32 32">
+              <title>heart22</title>
+              <path
+                d="M23.6 2c-3.363 0-6.258 2.736-7.599 5.594-1.342-2.858-4.237-5.594-7.601-5.594-4.637 0-8.4 3.764-8.4 8.401 0 9.433 9.516 11.906 16.001 21.232 6.13-9.268 15.999-12.1 15.999-21.232 0-4.637-3.763-8.401-8.4-8.401z"
+              ></path>
+            </svg>
+          </div>
+          <div class="bubble">
+            <svg class="heart" viewBox="0 0 32 32">
+              <title>heart22</title>
+              <path
+                d="M23.6 2c-3.363 0-6.258 2.736-7.599 5.594-1.342-2.858-4.237-5.594-7.601-5.594-4.637 0-8.4 3.764-8.4 8.401 0 9.433 9.516 11.906 16.001 21.232 6.13-9.268 15.999-12.1 15.999-21.232 0-4.637-3.763-8.401-8.4-8.401z"
+              ></path>
+            </svg>
+          </div>
+          <div class="bubble">
+            <svg class="heart" viewBox="0 0 32 32">
+              <title>heart22</title>
+              <path
+                d="M23.6 2c-3.363 0-6.258 2.736-7.599 5.594-1.342-2.858-4.237-5.594-7.601-5.594-4.637 0-8.4 3.764-8.4 8.401 0 9.433 9.516 11.906 16.001 21.232 6.13-9.268 15.999-12.1 15.999-21.232 0-4.637-3.763-8.401-8.4-8.401z"
+              ></path>
+            </svg>
+          </div>
+          <div class="bubble">
+            <svg class="heart" viewBox="0 0 32 32">
+              <title>heart22</title>
+              <path
+                d="M23.6 2c-3.363 0-6.258 2.736-7.599 5.594-1.342-2.858-4.237-5.594-7.601-5.594-4.637 0-8.4 3.764-8.4 8.401 0 9.433 9.516 11.906 16.001 21.232 6.13-9.268 15.999-12.1 15.999-21.232 0-4.637-3.763-8.401-8.4-8.401z"
+              ></path>
+            </svg>
+          </div>
+          <div class="bubble">
+            <svg class="heart" viewBox="0 0 32 32">
+              <title>heart22</title>
+              <path
+                d="M23.6 2c-3.363 0-6.258 2.736-7.599 5.594-1.342-2.858-4.237-5.594-7.601-5.594-4.637 0-8.4 3.764-8.4 8.401 0 9.433 9.516 11.906 16.001 21.232 6.13-9.268 15.999-12.1 15.999-21.232 0-4.637-3.763-8.401-8.4-8.401z"
+              ></path>
+            </svg>
+          </div>
+          <div class="bubble">
+            <svg class="heart" viewBox="0 0 32 32">
+              <title>heart22</title>
+              <path
+                d="M23.6 2c-3.363 0-6.258 2.736-7.599 5.594-1.342-2.858-4.237-5.594-7.601-5.594-4.637 0-8.4 3.764-8.4 8.401 0 9.433 9.516 11.906 16.001 21.232 6.13-9.268 15.999-12.1 15.999-21.232 0-4.637-3.763-8.401-8.4-8.401z"
+              ></path>
+            </svg>
+          </div>
+          <div class="bubble">
+            <svg class="heart" viewBox="0 0 32 32">
+              <title>heart22</title>
+              <path
+                d="M23.6 2c-3.363 0-6.258 2.736-7.599 5.594-1.342-2.858-4.237-5.594-7.601-5.594-4.637 0-8.4 3.764-8.4 8.401 0 9.433 9.516 11.906 16.001 21.232 6.13-9.268 15.999-12.1 15.999-21.232 0-4.637-3.763-8.401-8.4-8.401z"
+              ></path>
+            </svg>
+          </div>
+          <div class="bubble">
+            <svg class="heart" viewBox="0 0 32 32">
+              <title>heart22</title>
+              <path
+                d="M23.6 2c-3.363 0-6.258 2.736-7.599 5.594-1.342-2.858-4.237-5.594-7.601-5.594-4.637 0-8.4 3.764-8.4 8.401 0 9.433 9.516 11.906 16.001 21.232 6.13-9.268 15.999-12.1 15.999-21.232 0-4.637-3.763-8.401-8.4-8.401z"
+              ></path>
+            </svg>
+          </div>
+          <div class="bubble">
+            <svg class="heart" viewBox="0 0 32 32">
+              <title>heart22</title>
+              <path
+                d="M23.6 2c-3.363 0-6.258 2.736-7.599 5.594-1.342-2.858-4.237-5.594-7.601-5.594-4.637 0-8.4 3.764-8.4 8.401 0 9.433 9.516 11.906 16.001 21.232 6.13-9.268 15.999-12.1 15.999-21.232 0-4.637-3.763-8.401-8.4-8.401z"
+              ></path>
+            </svg>
+          </div>
+          <div class="bubble">
+            <svg class="heart" viewBox="0 0 32 32">
+              <title>heart22</title>
+              <path
+                d="M23.6 2c-3.363 0-6.258 2.736-7.599 5.594-1.342-2.858-4.237-5.594-7.601-5.594-4.637 0-8.4 3.764-8.4 8.401 0 9.433 9.516 11.906 16.001 21.232 6.13-9.268 15.999-12.1 15.999-21.232 0-4.637-3.763-8.401-8.4-8.401z"
+              ></path>
+            </svg>
+          </div>
+          <div class="bubble">
+            <svg class="heart" viewBox="0 0 32 32">
+              <title>heart22</title>
+              <path
+                d="M23.6 2c-3.363 0-6.258 2.736-7.599 5.594-1.342-2.858-4.237-5.594-7.601-5.594-4.637 0-8.4 3.764-8.4 8.401 0 9.433 9.516 11.906 16.001 21.232 6.13-9.268 15.999-12.1 15.999-21.232 0-4.637-3.763-8.401-8.4-8.401z"
+              ></path>
+            </svg>
+          </div>
+          <div class="bubble">
+            <svg class="heart" viewBox="0 0 32 32">
+              <title>heart22</title>
+              <path
+                d="M23.6 2c-3.363 0-6.258 2.736-7.599 5.594-1.342-2.858-4.237-5.594-7.601-5.594-4.637 0-8.4 3.764-8.4 8.401 0 9.433 9.516 11.906 16.001 21.232 6.13-9.268 15.999-12.1 15.999-21.232 0-4.637-3.763-8.401-8.4-8.401z"
+              ></path>
+            </svg>
+          </div>
+          <div class="bubble">
+            <svg class="heart" viewBox="0 0 32 32">
+              <title>heart22</title>
+              <path
+                d="M23.6 2c-3.363 0-6.258 2.736-7.599 5.594-1.342-2.858-4.237-5.594-7.601-5.594-4.637 0-8.4 3.764-8.4 8.401 0 9.433 9.516 11.906 16.001 21.232 6.13-9.268 15.999-12.1 15.999-21.232 0-4.637-3.763-8.401-8.4-8.401z"
+              ></path>
+            </svg>
+          </div>
+          <div class="bubble">
+            <svg class="heart" viewBox="0 0 32 32">
+              <title>heart22</title>
+              <path
+                d="M23.6 2c-3.363 0-6.258 2.736-7.599 5.594-1.342-2.858-4.237-5.594-7.601-5.594-4.637 0-8.4 3.764-8.4 8.401 0 9.433 9.516 11.906 16.001 21.232 6.13-9.268 15.999-12.1 15.999-21.232 0-4.637-3.763-8.401-8.4-8.401z"
+              ></path>
+            </svg>
+          </div>
+          <div class="bubble">
+            <svg class="heart" viewBox="0 0 32 32">
+              <title>heart22</title>
+              <path
+                d="M23.6 2c-3.363 0-6.258 2.736-7.599 5.594-1.342-2.858-4.237-5.594-7.601-5.594-4.637 0-8.4 3.764-8.4 8.401 0 9.433 9.516 11.906 16.001 21.232 6.13-9.268 15.999-12.1 15.999-21.232 0-4.637-3.763-8.401-8.4-8.401z"
+              ></path>
+            </svg>
+          </div>
+          <div class="bubble">
+            <svg class="heart" viewBox="0 0 32 32">
+              <title>heart22</title>
+              <path
+                d="M23.6 2c-3.363 0-6.258 2.736-7.599 5.594-1.342-2.858-4.237-5.594-7.601-5.594-4.637 0-8.4 3.764-8.4 8.401 0 9.433 9.516 11.906 16.001 21.232 6.13-9.268 15.999-12.1 15.999-21.232 0-4.637-3.763-8.401-8.4-8.401z"
+              ></path>
+            </svg>
+          </div>
+          <div class="bubble">
+            <svg class="heart" viewBox="0 0 32 32">
+              <title>heart22</title>
+              <path
+                d="M23.6 2c-3.363 0-6.258 2.736-7.599 5.594-1.342-2.858-4.237-5.594-7.601-5.594-4.637 0-8.4 3.764-8.4 8.401 0 9.433 9.516 11.906 16.001 21.232 6.13-9.268 15.999-12.1 15.999-21.232 0-4.637-3.763-8.401-8.4-8.401z"
+              ></path>
+            </svg>
+          </div>
+          <div class="bubble">
+            <svg class="heart" viewBox="0 0 32 32">
+              <title>heart22</title>
+              <path
+                d="M23.6 2c-3.363 0-6.258 2.736-7.599 5.594-1.342-2.858-4.237-5.594-7.601-5.594-4.637 0-8.4 3.764-8.4 8.401 0 9.433 9.516 11.906 16.001 21.232 6.13-9.268 15.999-12.1 15.999-21.232 0-4.637-3.763-8.401-8.4-8.401z"
+              ></path>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </body>
+
+    <script>
+      function startAnimation() {
+        document.querySelector(".button").style.display = "none";
+        document.querySelector(".night").style.display = "block";
+        document.querySelector(".animation").style.display = "block";
+
+        var audio = document.getElementById("myAudio");
+        audio.muted = false;
+        audio.play();
+      }
+    </script>
+    <script src="./script.js"></script>
+  </body>
+</html>
